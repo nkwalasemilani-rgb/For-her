@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+h1 {
+  font-size: 2.5em;
+  animation: fadeIn 2s ease-in;
+}
+
+p {
+  font-size: 1.2em;
+  max-width: 300px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 1em;
+  border: none;
+  border-radius: 10px;
+  background: pink;
+  cursor: pointer;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  color: pink;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="section">
+  <h1>Hey ❤️</h1>
+  <p>I made something for you...</p>
+</div>
+
+<div class="section">
+  <h1>You make me happy</h1>
+  <p>Every time we talk, my day gets better.</p>
+</div>
+
+<div class="section">
+  <h1>So I’ve been thinking...</h1>
+</div>
+
+<div class="section">
+  <h1>Will you be my girlfriend? 💖</h1>
+  <button onclick="yesClicked()">Yes 😍</button>
+</div>
+
+<script>
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(createHeart, 300);
+
+function yesClicked() {
+  alert("You just made me the happiest person ❤️");
+}
+</script>
+
+</body>
+</html>
